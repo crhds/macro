@@ -1,1 +1,1 @@
-"©•ª—p‚Ìƒ}ƒNƒ" 
+"A collection of macros I made for myself." 
