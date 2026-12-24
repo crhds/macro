@@ -1,0 +1,2 @@
+host_name,ip,device_type,username,password,commands
+R1,1.1.1.1,cisco_ios,example,example,test.txt

@@ -1,0 +1,27 @@
+show environment
+show system resource-utilization
+show system
+show system inventory
+show ssh server
+show https-server
+show version
+show images
+show running-config
+show startup-config
+show vlan
+show logging
+show ip interface brief
+show ip interface brief
+show interface trunk
+show mac-address-table
+show ip route
+show ip route
+show spanning-tree
+show snmp community
+show snmp trap
+show clock
+show ntp associations
+show ntp status
+show cdp neighbor-info
+show lldp neighbor-info
+show logging

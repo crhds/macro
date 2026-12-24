@@ -1,0 +1,87 @@
+
+timeout = 0
+gettime timestr '%Y%m%d%H%M%S'
+
+
+
+
+
+filenamebox 'csvファイルを選択'
+
+fileopen fh1 inputstr 0
+filereadln fh1 line
+
+
+
+
+
+do
+	gettime timestr '%Y%m%d%H%M%S'
+	filereadln fh1 line
+	if result break
+	strsplit line ',' 8
+
+	hostname = groupmatchstr1
+	destination = groupmatchstr2
+	command = groupmatchstr3
+	username = groupmatchstr4
+	password = groupmatchstr5
+	enable_password = groupmatchstr6
+	enable_command = groupmatchstr7
+	connect_mode = groupmatchstr8
+
+	sprintf2 prompt '%s%s' hostname '(.*\s?:\s?\z|.*\s?#\s?\z|.*\s?>\s?\z)'
+	sprintf2 filename '%s%s%s%s' hostname '_' timestr '.log'
+	sprintf2 login_prompt '%s%s%s%s' '(' prompt ')' '?\s?((L|l)ogin\s?(:|>|#)\s?)\z'
+	sprintf2 command '%s%s' '.\config\' command
+
+	strcompare 'telnet' connect_mode
+
+	if result = 0 then
+		strconcat destination ':23 /nossh'
+	else
+		sprintf2 destination '%s%s%s%s%s' destination ' /ssh /2 /auth=password /user=' username ' /passwd=' password
+	endif
+ 
+	connect destination
+	pause 1
+	if result = 2 then
+
+		;getdir dir
+		;sprintf2 dir '%s%s' dir '\log'
+		;changedir dir
+		;foldercreate timestr
+		;sprintf2 cpath '%s%s' '.\log\' timestr
+		;changedir timestr
+		logopen filename 0 1
+		
+
+		fileopen fh2 command 0
+
+		do
+			waitregex login_prompt '(U|u)ser\s?(N|n)ame\s?:\s?\z|.*(L|l)ogin\s?(:|>|#)\s?\z' '(P|p)assword\s?(:|>|#)\s?\z' prompt
+
+			if result = 1 then
+				sendln username
+			elseif result = 2 then
+				sendln username
+			elseif result = 3 then
+				sendln password
+			elseif result = 4 then
+				filereadln fh2 config
+				if result break
+				sendln config
+			endif
+			mpause 500
+		loop
+ 
+		fileclose fh2
+		logclose
+		disconnect 0
+		pause 1
+		groupmatchstr6 = ''
+	endif
+loop
+
+fileclose fh1
+messagebox '完了' 'title'

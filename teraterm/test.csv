@@ -1,0 +1,2 @@
+hostname,address,command list,user,password,privilaged EXEC password,privilaged EXEC command,connect mode
+R1,1.1.1.1,test.txt,admin,example,example,enable,telnet
